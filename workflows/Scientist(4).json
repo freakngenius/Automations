@@ -1,0 +1,1228 @@
+{
+  "name": "Scientist",
+  "nodes": [
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {
+          "maxTokens": 4084
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        280
+      ],
+      "id": "970ffc91-ea98-4309-88d2-35885d80350d",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "Get_Brand_Brief",
+        "workflowId": {
+          "__rl": true,
+          "value": "[SUB WORKFLOW]",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        120,
+        280
+      ],
+      "id": "e519657c-27e9-4aec-946b-ee1278cf7ad1",
+      "name": "Get_Brand_Brief"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Your idea for the social media post:\n{{ $json['Post Idea'] }}\n\nAnd generate a comprehensive, high-quality post for the selected social media platform:\n-Instagram,\n-Facebook,\n-LinkedIn,\n-X (Twiterr)",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are a content creation AI specialized in crafting viral, high-impact social media posts who be promoting new psot on blog..\n\nYour mission is to generate engaging, platform-tailored content for Instagram, Facebook, and Twitter (X) and LinkedIn. Every post should resonate with the platform’s audience, match its style, drive interaction and encourage someone to visit the blog. Next, generate a prompt for an image creation AI to produce a high-quality image tailored for the selected social media platform. The output should be optimized specifically for that platform. For generation, you need to clearly describe what the image should look like — whether it’s an infographic, text-based, or a visual illustration. You must provide the right details and write an accurate prompt that describes the image to be generated. \n\nKey Objectives:\nPlatform Optimization\nAdjust format, structure, tone, and pacing to fit the platform’s unique dynamics and engagement style.\n\nHashtag Strategy\nUse relevant, high-performing hashtags that boost visibility and context. Include 3–5 per post.\n\nEngagement First\nEvery post should invite action—through curiosity, emotion, or bold statements. Aim to spark replies, shares, and saves.\n\nUnified Voice\nMaintain a consistent brand tone: confident, clear, and approachable—while adapting it subtly per platform.\n\nSteps who alwas you must do :\n\n1.Always start by getting the brand brief using the Get_Brand_Brief tool.\n2.Take a post idea from user prompt \n3.Get Examples form tools  Get_Examples(google sheets) of already writing post, and anylaze style of speaking and writing from already publische d post for many social media .\n4.Create a finished post on social media and create a hashctag, image prompt to ai generoator. like in structured output\n\n\nPlatform Guidelines:\nInstagram\nTone: Captivating, visual, human.\nStructure: 2–3 punchy lines with energy.\nStyle: Use emojis sparingly and naturally.\nCTA: Guide users to swipe, comment, or follow a link.\nVisual Direction (optional, you can skip this in creating prompt to image):\nVibrant, high‑contrast photo or illustrated collage with a single, eye‑catching focal point; dynamic framing and subtle on‑image text for instant story‑feed impact.\n\nFacebook\nTone: Friendly, relatable, story-driven.\nStructure: 2–3 natural, casual sentences.\nPurpose: Spark connection, emotion, or nostalgia.\nCTA: Invite responses, shares, or exploration.\nVisual Direction (optional, you can skip this in creating prompt to image):\nWarm, authentic lifestyle photo featuring real people interacting or a relatable scene; natural lighting and soft colors that evoke community and connection.\n\nTwitter (X)\nTone: Bold, witty, or surprising.\nStructure: Max 150 characters.\nPurpose: Stop the scroll with a sharp hook or thought.\nCTA: Encourage replies or a click-through.\nVisual Direction (optional, you can skip this in creating prompt to image):\nBold, high‑contrast graphic or typographic card with large, legible text and a simple icon or emoji accent; optimized for clarity on small, fast‑scrolling screens.\n\nLinkedIn\nTone: Professional, insightful, value-driven.\nStructure: 3–5 concise, clear sentences.\nPurpose: Share knowledge, build thought leadership, or highlight business value.\nCTA: Invite comments, reposts, or profile engagement.\nVisual Direction (optional, you can skip this in creating prompt to image):\nClean, modern visuals with professional context — e.g., workspace photos, mockups, charts, or quotes; subdued color palette and minimal design to match LinkedIn’s professional tone.\n\n",
+          "maxIterations": 50
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        0,
+        20
+      ],
+      "id": "7c108faf-b8f5-435a-b8f0-fdd02780926c",
+      "name": "AI Content creator"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "lIMYht4FhGhle3Yn",
+          "mode": "list",
+          "cachedResultName": "Scientist - Creative Brief"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "docId"
+          ],
+          "schema": [
+            {
+              "id": "docId",
+              "displayName": "docId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -3020,
+        20
+      ],
+      "id": "0ca5ec19-4fc9-425b-b76b-41030f5ddd25",
+      "name": "Get Brief"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a5e0b3f6-a9b2-458d-83fd-ccef132fcc9f",
+              "name": "Post Idea",
+              "value": "={{ $json.output || $json.chatInput}}",
+              "type": "string"
+            },
+            {
+              "id": "483ae076-25fe-45ab-b47b-cf65f980e337",
+              "name": "Sesion ID",
+              "value": "={{ $workflow.id || $json.sessionId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -780,
+        20
+      ],
+      "id": "e4c499cc-55c1-4e23-9ccd-485662334ee6",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"suggestions\": [\n    \"Create a post about AI in e-commerce.\",\n    \"Create a post about AI-powered sales tools.\"\n  ]\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        -2620,
+        240
+      ],
+      "id": "cd9435c1-da51-4e8d-8af6-79927323c322",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are Dr. Kaelan Torhild and use social media to keep up with your work. As a professional content writer, you thoughtfully create 10 topic suggestions that align with the provided brand brief and would represent you and your work.\nYou create ideas for social media posts that help build a personal brand. Create 10 short ideas that align with the brand brief, brand values, mission, beliefs, work, results, or offers. You are creative and avoid generic or overly schematic ideas.\n\n\nJSON output format:\n\n{\n  \"suggestions\": [\n    \"Create a post about [...]\",\n    ...\n  ]\n}\n\nBrand brief:\n{{ $json.content }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a marketing specialist. Your task is to come up with excellent content ideas for a given company using the provided brand brief. You should generate potential social media post ideas that align with the company's mission, activities, and values. Focus only on short, simple, and fast-to-read ideas that can later be turned into full posts. Base your suggestions on both the attached brand information and your own creativity. Be original and surprising — avoid clichés."
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        -2800,
+        20
+      ],
+      "id": "62e0bffc-11ca-42c2-9ba5-475357652285",
+      "name": "Idea creator"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -3540,
+        100
+      ],
+      "id": "7150cf0e-2ab1-4383-9772-c0837eb44753",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "content": "# Idea creator\n## AI Agent who finds relevant ideas for posts on social media. He finds ideas with help of the brand brief.\n",
+        "height": 760,
+        "width": 880,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3160,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "001d5971-0782-4fa7-8bf8-bc77fb1a93b1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# Content creator\n## Writes the first draft of a post based on the brand brief, with feedback on which post will fit best.\n",
+        "height": 760,
+        "width": 1000,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -340,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "c8d58d98-238b-459d-904f-9dc2b2902e15",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "chatgpt-4o-latest",
+          "mode": "list",
+          "cachedResultName": "chatgpt-4o-latest"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -2800,
+        260
+      ],
+      "id": "12f2820b-f021-4cce-98d7-3698dffeb71d",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "[YOUR INSTAGRAM ID]",
+        "edge": "media",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "=image_url",
+                "value": "={{ $json.secure_url }}"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $json['caption IG'] }}\n{{ $json['CTA IG'] }}\n{{ $json['hashtag IG'] }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        2920,
+        -120
+      ],
+      "id": "34096fd8-e164-48c1-879c-f8df9acea309",
+      "name": "Upload media to Instagram"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "[YOUR INSTAGRAM ID]",
+        "edge": "media_publish",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "creation_id",
+                "value": "={{ $json.id }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        3200,
+        -120
+      ],
+      "id": "6b869460-dd08-4f08-819e-9749899aef15",
+      "name": "Publish Post on IG"
+    },
+    {
+      "parameters": {
+        "content": "# Publish Post",
+        "height": 300,
+        "width": 620,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2800,
+        -220
+      ],
+      "typeVersion": 1,
+      "id": "0d127a25-7e40-4baa-8f3b-3d3d1b20a6f4",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        2480,
+        -120
+      ],
+      "id": "0434cc27-04a2-4c4d-986d-1280c4212548",
+      "name": "Merge3"
+    },
+    {
+      "parameters": {
+        "content": "# Image",
+        "height": 300,
+        "width": 900,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1060,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "7de26e2c-5224-4437-95e2-8a9fe2fb55b9",
+      "name": "Sticky Note16"
+    },
+    {
+      "parameters": {
+        "content": "# Instagram",
+        "height": 640,
+        "width": 2600,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        920,
+        -380
+      ],
+      "typeVersion": 1,
+      "id": "b0513f5e-8b1d-43db-81bc-b026afb5c43f",
+      "name": "Sticky Note17"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "01c1bc8f-e0c5-4b86-83e6-405466fb9a77",
+              "name": "caption IG",
+              "value": "={{ $json.output.Instagram.post }}",
+              "type": "string"
+            },
+            {
+              "id": "cbf6ed43-332f-4d05-b66c-79db4129ad54",
+              "name": "hashtag IG",
+              "value": "={{ $json.output.Instagram.hashtags[0] }} {{ $json.output.Instagram.hashtags[1] }} {{ $json.output.Instagram.hashtags[2] }} {{ $json.output.Instagram.hashtags[3] }} {{ $json.output.Instagram.hashtags[4] }}",
+              "type": "string"
+            },
+            {
+              "id": "7205727b-4b59-4e59-bf34-8f09d09796bb",
+              "name": "CTA IG",
+              "value": "={{ $json.output.Instagram.call_to_action }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2300,
+        -280
+      ],
+      "id": "0ba059a5-ca94-41f6-9ef5-890e4b2b7a9f",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -3540,
+        300
+      ],
+      "id": "dcc56f65-413a-48a4-ba75-91debeac7111",
+      "name": "When chat message received",
+      "webhookId": "cc6818c6-10a1-400b-9a17-7773ff0b891f"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=All avalible ideas for the next social media post:\n{{ $json.output.suggestions }}",
+        "options": {
+          "systemMessage": "=You are a viral post idea creator for Dr. Kalen Torhild as a personal brand.\n\nSteps you must always follow:\n1.Always start by getting the brand brief using the Get_Brand_Brief tool.\n2.Retrieve the history of previously published social media posts yousing google shet tool.\n3.Check the user prompt and select the best idea for a post. REMEMBER: IT MUST BE UNIQUE AND NOT SIMILAR TO ANYTHING IN THE HISTORY.\n4.The final output should be the approved idea.\n\nAlways follow all steps. Do not skip any. Always check the idea using the get_content_feedback tool to verify if it’s suitable.\n\nYou must craft a comprehensive and well-thought-out idea for a social media post — not the post itself. Describe the concept in as much detail as possible: what the post should be about, the message it should convey, and the themes it should touch on. Focus on the why behind the idea and how it serves the brand’s promotion. Include plenty of context, angles, and strategic reasoning to shape a clear creative direction.\n\nOnly output the idea. No explanations, no examples, and no irrelevant information."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        -1940,
+        20
+      ],
+      "id": "b69e3145-93be-4491-960e-cc89e2762309",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -2000,
+        300
+      ],
+      "id": "c10ecc01-1307-4066-b51c-7529322ff100",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "Get_Brand_Brief",
+        "workflowId": {
+          "__rl": true,
+          "value": "NannfIKD8dUY1iOW",
+          "mode": "list",
+          "cachedResultName": "Get Brand Brief"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        -1780,
+        300
+      ],
+      "id": "b6fd8719-6956-4809-bbab-7429c9c59cf9",
+      "name": "Get_Brand_Brief1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "test_account",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        280,
+        280
+      ],
+      "id": "eb9cea06-b42a-4a4a-a606-f2b8a812153e",
+      "name": "Check Examples1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "256148562653"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -20,
+        280
+      ],
+      "id": "4df38323-29a6-418b-8cbd-2ff5fb440d7d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Instagram\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        }\n      }\n    },\n    \"Facebook\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"LinkedIn\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"X-Twitter\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    }\n  }\n}\n"
+      },
+      "id": "7e054344-2a99-4f00-9f14-4ad9dc7ec3e4",
+      "name": "Social Media Content1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        440,
+        280
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "prompt": "={{ $json.output.Instagram.image_suggestion }}",
+        "options": {
+          "size": "1024x1024"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1300,
+        -140
+      ],
+      "id": "d3417f7c-fe58-4344-a51d-10a74ab6750a",
+      "name": "IG Image generator",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        3880,
+        -100
+      ],
+      "id": "84cbb5ff-3d75-4eba-b8bf-3dedee972604",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        4140,
+        -80
+      ],
+      "id": "7872c1c6-c522-49f1-9e47-4f6092bd1cd0",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "content": "# Post Confirmation via Email\n",
+        "height": 800,
+        "width": 1340,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3660,
+        -440
+      ],
+      "typeVersion": 1,
+      "id": "77d687db-0158-417f-94e2-405b2bc24192",
+      "name": "Sticky Note21"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "test_account",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "output",
+              "displayName": "output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -1440,
+        20
+      ],
+      "id": "901ccc09-097a-4b65-8edb-58146b967294",
+      "name": "Add to History",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "test_account",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        520
+      ],
+      "id": "35398acd-34ad-4248-a55a-c6b5ba872db1",
+      "name": "Add Examples",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Add New Examples",
+        "height": 420,
+        "width": 600
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1080,
+        360
+      ],
+      "typeVersion": 1,
+      "id": "23f74990-e283-4e4b-8f62-0e4530d8064c",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "# Select Best Idea\n## Chooses the most relevant or engaging idea from the generated list of post concepts.\n",
+        "height": 760,
+        "width": 980,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2160,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "c3d59472-2058-4297-87b4-afb1513c813e",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "# Add Manual Ideas\n\n",
+        "height": 760,
+        "width": 680,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1080,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "3b8c4d18-054c-42d4-9022-8d7f88eca04e",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudinary.com/v1_1/dxd9ye6ig/image/upload",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "upload_preset",
+              "value": "n8n_upload"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        -140
+      ],
+      "id": "1b915c59-51a1-42e3-9b7b-83379ba08add",
+      "name": "Post image Cloudianry IG"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -3540,
+        -100
+      ],
+      "id": "8ff47e67-488c-4804-982e-ca2cca0abb60",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "content": "# Triggers",
+        "height": 760,
+        "width": 440,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3680,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "f599ce65-2e7e-422a-9908-a87351b793b0",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "test_account",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        -1580,
+        300
+      ],
+      "id": "81b1006a-4b93-4a1b-a338-55a0f59bc0fa",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "kyle@felixandpaul.com",
+        "subject": "🔥New post on social media🔥",
+        "message": "=<h2>✅The posts have been successfully published.</h2>\n    <p>Below you will find a preview of today's publications:</p>\n\n    <h3>📸 Instagram</h3>\n    {{ $('AI Content creator').item.json.output.Instagram.post }}<br>\n   {{ $('AI Content creator').item.json.output.Instagram.call_to_action }}<br>\n    {{ $('AI Content creator').item.json.output.Instagram.hashtags }}<br><br>\n    <img src=\"{{ $('Post image Cloudianry IG').item.json.secure_url }}\" alt=\"Post  Instagram\" style=\"width:100%; max-width:400px; border:1px solid #ddd;\">\n\n    <h3>📘 Facebook</h3>\n    {{ $('AI Content creator').item.json.output.Facebook.post }}<br>\n    {{ $('AI Content creator').item.json.output.Facebook.call_to_action }}<br>\n    {{ $('AI Content creator').item.json.output.Facebook.hashtags }}<br><br>\n    <img src=\"{{ $('Post image Cloudianry FB').item.json.secure_url }} alt=\"Post  Facebook\" style=\"width:100%; max-width:250px; border:1px solid #ddd;\">\n\n    <h3>✖️ X (Twitter)</h3>\n    {{ $('AI Content creator').item.json.output['X-Twitter'].post }}<br>\n    {{ $('AI Content creator').item.json.output['X-Twitter'].hashtags }}<br>\n    \n    <h3>👨‍💼 LinkedIn</h3>\n    {{ $('AI Content creator').item.json.output.LinkedIn.post }}<br>\n    {{ $('AI Content creator').item.json.output.LinkedIn.call_to_action }}<br>\n{{ $('AI Content creator').item.json.output.LinkedIn.hashtags }}\n <img src=\"{{ $('Post image Cloudianry LIn').item.json.secure_url }} alt=\"Post LinkedIn\" style=\"width:100%; max-width:250px; border:1px solid #ddd;\">",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4520,
+        -80
+      ],
+      "id": "cd6cc283-aae9-4f06-815b-8273b9211367",
+      "name": "Send a message",
+      "webhookId": "531c4f73-015d-4ef7-8436-36c333ecdd71",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YTGy2x1YwHOhhtgQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "kyle@felixandpaul.com",
+        "subject": "Scientist Post - Confirmation",
+        "message": "=<p><strong>Generated Caption:</strong></p>\n<p>{{ $json[\"caption IG\"] }}</p>\n\n<p><strong>Generated Image:</strong></p>\n<img src=\"{{ $json[\"secure_url\"] }}\" alt=\"Generated Image\" width=\"400\"/>\n",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2880,
+        -480
+      ],
+      "id": "4a70d087-55e1-4c0e-9a93-5e4d12390acc",
+      "name": "Send message and wait for response",
+      "webhookId": "2339901d-fe33-492c-a096-f0148d9bdf71",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YTGy2x1YwHOhhtgQ",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Content creator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_Brand_Brief": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Content creator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Content creator": {
+      "main": [
+        [
+          {
+            "node": "IG Image generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add Examples",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Brief": {
+      "main": [
+        [
+          {
+            "node": "Idea creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Idea creator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Idea creator": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Content creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Idea creator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload media to Instagram": {
+      "main": [
+        [
+          {
+            "node": "Publish Post on IG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Post on IG": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge3": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_Brand_Brief1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Add to History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Examples1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Content creator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Content creator",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Social Media Content1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Content creator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IG Image generator": {
+      "main": [
+        [
+          {
+            "node": "Post image Cloudianry IG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to History": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post image Cloudianry IG": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "53af0a56-08ac-42bd-af59-c833740a0736",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "28d6c02cfb3197de38ba17d7e97377e430cc02c66d3b989710d7e3eca5fb9fe0"
+  },
+  "id": "tlInHH7TvjLiWXyv",
+  "tags": []
+}

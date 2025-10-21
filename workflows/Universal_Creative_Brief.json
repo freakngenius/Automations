@@ -1,0 +1,105 @@
+{
+  "name": "Universal Creative Brief",
+  "nodes": [
+    {
+      "parameters": {
+        "sheetId": "",
+        "range": "Sheet1!A2:C",
+        "options": {
+          "valueRenderMode": "FORMATTED_VALUE",
+          "dataRenderMode": "UNFORMATTED_VALUE"
+        }
+      },
+      "name": "Get Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 2,
+      "position": [
+        300,
+        300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "\nconst input = $json;\nconst profile = $json.profile || 'sci';\nconst selected = items.find(item => item.json.id === profile);\nreturn [{ json: selected.json }];\n"
+      },
+      "name": "Filter Brief",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "documentId": "={{ $json.doc_url.split('/')[5] }}",
+        "options": {}
+      },
+      "name": "Get Google Doc",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 1,
+      "position": [
+        700,
+        300
+      ],
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [
+        100,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Brief": {
+      "main": [
+        [
+          {
+            "node": "Get Google Doc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

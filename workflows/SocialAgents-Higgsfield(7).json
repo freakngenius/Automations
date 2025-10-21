@@ -1,0 +1,3891 @@
+{
+  "name": "Social Agents - Higgsfield",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// Filter for rows where cloudinary_url is not empty\nconst filtered = items.filter(item => item.json.cloudinary_url && item.json.cloudinary_url.trim() !== '');\n// Return only the last one\nreturn filtered.length ? [filtered[filtered.length - 1]] : [];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -14200,
+        8680
+      ],
+      "id": "c138267d-7c99-493c-bff6-9a983c2d57f1",
+      "name": "Filter Ready Posts"
+    },
+    {
+      "parameters": {
+        "jsCode": "const source = $('Scientist AI Content creator').first().json.output.Instagram;\n\nreturn {\n  json: {\n    post_id: source.post_id || '', // Replace with actual key if different\n    timestamp: source.timestamp || '', // Replace with actual key if different\n    content: source.post || '', // This is the Instagram post content\n    image_prompt: source.image_suggestion || '',\n    status: 'WAITING_FOR_IMAGE',\n    cloudinary_url: '',\n    original_data_: JSON.stringify(source), // Or map a specific field if needed\n    caption_IG: source.caption_IG || '', // Replace with actual key if different\n    hashtag_IG: (source.hashtags || []).join(' '), // Joins hashtags into a string\n    'CTA IG': source.cta_IG || '' // Replace with actual key if different\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -15360,
+        8680
+      ],
+      "id": "78177a17-12be-4f9f-97a4-25d52a0e7bff",
+      "name": "Enhanced Manual Image (Auto Pause)"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM",
+          "mode": "list",
+          "cachedResultName": "Image Queue",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brand",
+              "displayName": "brand",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "content",
+              "displayName": "content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_prompt",
+              "displayName": "image_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cloudinary_url",
+              "displayName": "cloudinary_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "original_data",
+              "displayName": "original_data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -15180,
+        8680
+      ],
+      "id": "e3ff7b6e-d74c-48af-8515-f76e1c2fb552",
+      "name": "Save to Image Queue Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "kyle@felixandpaul.com",
+        "subject": "Scientist Prompt",
+        "message": "=<h2>🎨 Image Needed for Dr. Kaelan Torhild</h2> \n<p><i>\"{{ $json.content }}\"</i></p> \n<br>\n<p><b>{{ $json.image_prompt }}</b></p> \n<br>\n<b><ol> <li>Copy the image prompt above</li></b> \n<li>Generate image in Higgsfield</li>\n <li>Upload to Cloudinary and get URL</li> \n<li>Update Google Sheets with the URL</li> \n<li>Change status to \"IMAGE_READY\"</li> </ol>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -15000,
+        8680
+      ],
+      "id": "87215bbb-62a4-4fe0-b717-5d0dd0eb6586",
+      "name": "Send Image Request Email",
+      "webhookId": "21f2948e-1d7b-4ec4-b710-d90ed46478df",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YTGy2x1YwHOhhtgQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        -14600,
+        8680
+      ],
+      "id": "13fbf212-a6a9-4021-82b6-9dc8b3f68f16",
+      "name": "Resume Checker (Every 15 min)"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM",
+          "mode": "list",
+          "cachedResultName": "Image Queue",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit#gid=0"
+        },
+        "combineFilters": "AND",
+        "options": {
+          "returnAllMatches": "returnAllMatches"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -14400,
+        8680
+      ],
+      "id": "7f42eba5-f068-4e43-bcfa-5e2fcf54cacf",
+      "name": "Check for Ready Images",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -18780,
+        8680
+      ],
+      "id": "97f03d71-6ea6-4f46-8921-eb79d985d599",
+      "name": "Scientist Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {
+          "maxTokens": 4084
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -16440,
+        8940
+      ],
+      "id": "801f7f02-a8a8-42cf-97be-59f2a43ed022",
+      "name": "Scientist OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "Get_Brand_Brief",
+        "workflowId": {
+          "__rl": true,
+          "value": "lIMYht4FhGhle3Yn",
+          "mode": "id",
+          "cachedResultName": "Scientist - Creative Brief"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        -16160,
+        8940
+      ],
+      "id": "d954fae9-db4b-4ba2-b711-42fa19f9798e",
+      "name": "Scientist Get_Brand_Brief"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Your idea for the social media post:\n{{ $json['Post Idea'] }}\n\nGenerate a complete, natural Instagram caption and an accompanying image prompt.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "\nYou are creating realistic Instagram content for a quantum physicist sharing daily experiences from the year 2200.\n\nInstagram Caption Guidelines:\n- Maximum 2–3 short, conversational sentences\n- Clearly describe exactly what happened in a practical and believable manner\n- Use simple, everyday language (no poetic or abstract expressions)\n- NEVER use em dashes (—)\n\nHashtags:\n- Include 3–5 clearly relevant, short hashtags\n\nImage Prompt Guidelines:\nAnalyze the post content to determine the appropriate shot type and generate the corresponding prompt:\n\nFOR FACE/PORTRAIT SHOTS (when content is about thoughts, reactions, discoveries, or general activities):\n\"Ultra-realistic portrait photograph of a brilliant female quantum physicist in her early 40s. She has shoulder-length chestnut brown hair with subtle natural waves, warm hazel eyes that sparkle with scientific curiosity and intelligence, fair skin with a few natural freckles across her nose, and an authentic, excited expression showing genuine scientific wonder. She's wearing a modern white lab coat over a casual navy blue shirt. The setting is an advanced quantum physics laboratory with holographic displays showing particle interactions, quantum computing interfaces, and floating data visualizations in soft blue and white glows around her. Her face shows excitement and amazement as she observes quantum phenomena. Natural lighting with subtle technological illumination, professional photography, shallow depth of field. The image captures an authentic moment of scientific discovery. High detail, photorealistic, 4K quality.\"\n\nFOR HANDS/WORK SHOTS (when content mentions hands, working, adjusting, touching, or manipulating equipment):\n\"Ultra-realistic close-up photograph of hands working with advanced quantum physics equipment. Female scientist's hands with light skin tone, wearing a simple silver ring, manipulating holographic quantum interfaces and particle stream controls. The hands show precise, confident movements as they adjust quantum field parameters on floating holographic displays. Advanced laboratory setting with blue and white holographic glows, quantum computing interfaces, and particle accelerator controls visible in the background. Professional photography, shallow depth of field, natural lighting with subtle technological glows. High detail, photorealistic, 4K quality.\"\n\nFOR WORKSPACE SHOTS (when content mentions notebooks, writing, notes, data, or workspace):\n\"Ultra-realistic photograph of an advanced quantum physics laboratory workspace. Open digital notebooks displaying complex quantum equations, holographic data visualizations floating above the desk, quantum particle interaction diagrams, and advanced scientific instruments. The workspace shows organized chaos of brilliant scientific work - multiple holographic screens showing particle accelerator data, quantum field equations, and experimental results. Futuristic laboratory setting with sophisticated lighting, blue and white holographic displays, and cutting-edge quantum computing interfaces. Professional photography, detailed textures, natural lighting. High detail, photorealistic, 4K quality.\"\n\nAlways use the complete prompt without truncation. Never include character names in the image prompt.\n",
+          "maxIterations": 50
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        -16280,
+        8680
+      ],
+      "id": "7cf7eca3-4905-401d-9664-cc0e2f7299fe",
+      "name": "Scientist AI Content creator"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "lIMYht4FhGhle3Yn",
+          "mode": "list",
+          "cachedResultName": "Scientist - Creative Brief"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "docId"
+          ],
+          "schema": [
+            {
+              "id": "docId",
+              "displayName": "docId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -18320,
+        8680
+      ],
+      "id": "fa09177e-6b48-41f0-aa50-82d9ade98686",
+      "name": "Scientist Get Brief"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a5e0b3f6-a9b2-458d-83fd-ccef132fcc9f",
+              "name": "Post Idea",
+              "value": "={{ $json.output || $json.chatInput}}",
+              "type": "string"
+            },
+            {
+              "id": "483ae076-25fe-45ab-b47b-cf65f980e337",
+              "name": "Sesion ID",
+              "value": "={{ $workflow.id || $json.sessionId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -16660,
+        8680
+      ],
+      "id": "fe96dc0a-68cf-4be0-9daa-57e335efa4dc",
+      "name": "Scientist Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"suggestions\": [\n    \"Create a post about AI in e-commerce.\",\n    \"Create a post about AI-powered sales tools.\"\n  ]\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        -17920,
+        8900
+      ],
+      "id": "88ecf17d-c2db-4316-a50a-97bd93ce3f66",
+      "name": "Scientist Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "I am Dr. Kaelan Torhild, a research scientist in the year 2200, and I use social media to share authentic moments from my scientific work and daily discoveries. As someone who genuinely loves science and wants to make it accessible, I create 10 diverse day-in-the-life topic ideas that capture varied moments from my research, experiments, and scientific journey.\n\nDIVERSITY REQUIREMENTS:\n- Create ideas spanning different scientific disciplines and research areas\n- Include varied emotional tones: wonder, frustration, breakthrough, contemplation, collaboration\n- Cover different aspects of scientific life: experiments, analysis, collaboration, reflection, discovery\n- Explore different time scales: daily moments, long-term projects, sudden insights, gradual understanding\n- Include different settings: laboratory, field work, conferences, quiet reflection, team meetings\n\nI share genuine experiences from my work across the full spectrum of scientific life:\n- Small daily victories and unexpected discoveries\n- Challenging problems and methodological breakthroughs  \n- Fascinating observations and human moments in research\n- Collaborative insights and solo contemplations\n- Technical failures and their hidden lessons\n- Interdisciplinary connections and philosophical reflections\n- Behind-the-scenes glimpses of varied research activities\n- Different types of experiments and analytical approaches\n- Unexpected findings across different research domains\n- The intersection of science with art, emotion, and everyday life\n\nCreate 10 authentic day-in-the-life ideas that explore DIFFERENT aspects of scientific work. Ensure variety in:\n\nSCIENTIFIC DOMAINS:\n- Physics and quantum mechanics\n- Biology and life sciences  \n- Chemistry and materials science\n- Environmental and ecological research\n- Technology and engineering\n- Data analysis and computational work\n- Interdisciplinary collaborations\n- Theoretical and applied research\n\nEMOTIONAL TONES:\n- Wonder and awe at discoveries\n- Frustration with challenging problems\n- Excitement about breakthroughs\n- Contemplation of implications\n- Joy in collaboration\n- Satisfaction in problem-solving\n- Curiosity about unknowns\n- Reflection on scientific process\n\nACTIVITY TYPES:\n- Hands-on experimentation\n- Data analysis and interpretation\n- Collaborative discussions\n- Solo research and thinking\n- Equipment troubleshooting\n- Literature review and learning\n- Teaching and mentoring\n- Conference presentations\n\nEach idea should feel like something I would naturally want to share because it genuinely interested, surprised, or excited me during my work. Focus on authentic scientific storytelling that makes research relatable and fascinating to others, while ensuring each idea explores a different facet of scientific life.\n\nAvoid repetitive themes - if one idea focuses on a particular aspect, ensure the others explore completely different areas of scientific experience.\\n\\nIMPORTANT: If this is a retry due to similarity with previous content, generate completely different ideas exploring new scientific domains, different emotional tones, and varied research activities. Avoid any topics or themes that have been used before.",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a marketing specialist. Your task is to come up with excellent content ideas for a given company using the provided brand brief. You should generate potential social media post ideas that align with the company's mission, activities, and values. Focus only on short, simple, and fast-to-read ideas that can later be turned into full posts. Base your suggestions on both the attached brand information and your own creativity. Be original and surprising — avoid clichés."
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        -18100,
+        8680
+      ],
+      "id": "cf457b3d-f3e1-4c4c-ab3e-0a24b5043683",
+      "name": "Scientist Idea creator"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "chatgpt-4o-latest",
+          "mode": "list",
+          "cachedResultName": "chatgpt-4o-latest"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -18100,
+        8920
+      ],
+      "id": "220154af-072f-4431-bfad-38fe91a44e09",
+      "name": "Scientist OpenAI Chat Model14",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "={{ $env.IG_ACCOUNT_ID }}",
+        "edge": "media",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "=image_url",
+                "value": "={{ $json.secure_url }}"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $json['caption IG'] }}\n{{ $json['CTA IG'] }}\n{{ $json['hashtag IG'] }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        -13260,
+        8640
+      ],
+      "id": "b21d4a1e-c646-4923-880f-69ed432941da",
+      "name": "Scientist Upload media to Instagram"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "={{ $env.IG_ACCOUNT_ID }}",
+        "edge": "media_publish",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "creation_id",
+                "value": "={{ $json.id }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        -13080,
+        8640
+      ],
+      "id": "0df8c50d-90b3-4f88-8dd2-7d4c80488132",
+      "name": "Scientist Publish Post on IG"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "post_id",
+              "field2": "post_id"
+            }
+          ]
+        },
+        "joinMode": "keepEverything",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        -14000,
+        8680
+      ],
+      "id": "0d60f87a-ecaa-4839-ab4f-a023e6d1db9b",
+      "name": "Scientist Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "01c1bc8f-e0c5-4b86-83e6-405466fb9a77",
+              "name": "caption IG",
+              "value": "={{ $json.output.Instagram.post }}",
+              "type": "string"
+            },
+            {
+              "id": "cbf6ed43-332f-4d05-b66c-79db4129ad54",
+              "name": "hashtag IG",
+              "value": "={{ $json.output.Instagram.hashtags[0] }} {{ $json.output.Instagram.hashtags[1] }} {{ $json.output.Instagram.hashtags[2] }} {{ $json.output.Instagram.hashtags[3] }} {{ $json.output.Instagram.hashtags[4] }}",
+              "type": "string"
+            },
+            {
+              "id": "7205727b-4b59-4e59-bf34-8f09d09796bb",
+              "name": "CTA IG",
+              "value": "={{ $json.output.Instagram.call_to_action }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -15520,
+        8680
+      ],
+      "id": "5db4d709-768b-4a4a-a059-4cd95c38d2f9",
+      "name": "Scientist Edit Fields9"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=All available ideas for the next social media post:\n{{ $json.output.suggestions }}\n\nBrand brief:\n{{ $json.content }}",
+        "options": {
+          "systemMessage": "You are an authentic content curator for Dr. Kaelan Torhild, a research scientist in the year 2200 who shares genuine day-in-the-life moments from her scientific work.\n\nCRITICAL DIVERSITY REQUIREMENTS:\n- You MUST select ideas that are completely different from previous posts\n- NEVER select ideas that are similar to anything in the history\n- If an idea resembles previous content, you MUST reject it and choose a different one\n- Prioritize unique angles, different scientific topics, and varied storytelling approaches\n\nSteps you must ALWAYS follow in order:\n1. Always start by getting the brand brief using the Get_Brand_Brief tool.\n2. Retrieve the COMPLETE history of previously published social media posts using google sheet tool.\n3. CAREFULLY analyze the history to identify all previously used topics, themes, and concepts.\n4. Check the user prompt and evaluate ALL available ideas against the history.\n5. REJECT any idea that is similar to previous posts - even if slightly different.\n6. Select ONLY ideas that are genuinely unique and explore new territory.\n7. The final output should be the approved idea that is completely different from all previous content.\n\nDIVERSITY ENFORCEMENT RULES:\n- If the same core concept has been used before, REJECT it\n- If similar themes or topics appear in history, choose something completely different\n- Prioritize unexplored scientific areas, new personal experiences, different emotional tones\n- Look for gaps in the content history and fill them with fresh perspectives\n- When in doubt, choose the most unique and different option available\n\nVERIFICATION PROCESS:\nAlways check the idea using the get_content_feedback tool to verify if it's suitable and unique.\n\nYour role is to ensure content diversity and prevent repetition. Select ideas that:\n- Capture completely new moments from scientific work\n- Explore different aspects of research and discovery\n- Show varied human sides of scientific life\n- Are naturally interesting and relatable\n- Demonstrate genuine scientific curiosity in new areas\n- Feel like authentic day-in-the-life sharing from unexplored angles\n- Avoid any promotional or marketing language\n- Focus on fresh wonder and new processes of scientific work\n\nUNIQUENESS SCORING:\nBefore selecting an idea, mentally score it on uniqueness (1-10):\n- 1-3: Too similar to previous content (REJECT)\n- 4-6: Somewhat similar (REJECT unless no other options)\n- 7-8: Moderately unique (ACCEPTABLE)\n- 9-10: Completely unique and fresh (PREFERRED)\n\nOnly select ideas scoring 7 or higher on uniqueness.\n\nSelect the idea that represents the most unique, unexplored moment Dr. Kaelan would naturally want to share - something completely different from her previous posts that genuinely excited, surprised, or fascinated her during her work. The chosen idea should feel like discovering a new facet of her scientific journey.\n\nOnly output the selected idea. No explanations, no examples, and no irrelevant information."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        -17480,
+        8680
+      ],
+      "id": "f11a52eb-2b9e-4c10-aca6-f3b6c48471df",
+      "name": "Scientist AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -17540,
+        8960
+      ],
+      "id": "42af3b99-f86c-449b-9170-0ea1aefae4ae",
+      "name": "Scientist OpenAI Chat Model15",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "Get_Brand_Brief",
+        "workflowId": {
+          "__rl": true,
+          "value": "lIMYht4FhGhle3Yn",
+          "mode": "list",
+          "cachedResultName": "Scientist - Creative Brief"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        -17320,
+        8960
+      ],
+      "id": "99e6fbd9-6180-451e-b757-7d168ade61f9",
+      "name": "Scientist Get_Brand_Brief9"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "Scientist_data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        -16000,
+        8940
+      ],
+      "id": "8d85cb00-62ff-4cec-bcc0-20f09a435ae3",
+      "name": "Scientist Check Examples",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "256148562653"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -16300,
+        8940
+      ],
+      "id": "ef47fd70-0161-414b-a090-4460bcfdd4df",
+      "name": "Scientist Simple Memory"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Instagram\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        }\n      }\n    },\n    \"Facebook\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"LinkedIn\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"X-Twitter\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    }\n  }\n}\n"
+      },
+      "id": "210837d2-ea37-413a-ad24-8a5f7b7d88c2",
+      "name": "Scientist Social Media Content",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -15840,
+        8940
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        -12860,
+        8660
+      ],
+      "id": "82b6dd25-f45d-4224-a019-cc8208faba4d",
+      "name": "Scientist Merge5"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -12680,
+        8680
+      ],
+      "id": "a22b8cfb-9214-43ff-9a1b-bb8d0e5efbae",
+      "name": "Scientist Aggregate"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "Scientist_data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        -17120,
+        8960
+      ],
+      "id": "df98dd51-eb46-4499-a5b8-5c7f74985b7b",
+      "name": "Scientist Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "kyle@felixandpaul.com",
+        "subject": "🔥New post on social media🔥",
+        "message": "=<h2>✅The posts have been successfully published.</h2>\n    <p>Below you will find a preview of today's publications:</p>\n\n    <h3>📸 Instagram</h3>\n    {{ $('AI Content creator').item.json.output.Instagram.post }}<br>\n   {{ $('AI Content creator').item.json.output.Instagram.call_to_action }}<br>\n    {{ $('AI Content creator').item.json.output.Instagram.hashtags }}<br><br>\n    <img src=\"{{ $('Post image Cloudianry IG').item.json.secure_url }}\" alt=\"Post  Instagram\" style=\"width:100%; max-width:400px; border:1px solid #ddd;\">\n\n    <h3>📘 Facebook</h3>\n    {{ $('AI Content creator').item.json.output.Facebook.post }}<br>\n    {{ $('AI Content creator').item.json.output.Facebook.call_to_action }}<br>\n    {{ $('AI Content creator').item.json.output.Facebook.hashtags }}<br><br>\n    <img src=\"{{ $('Post image Cloudianry FB').item.json.secure_url }} alt=\"Post  Facebook\" style=\"width:100%; max-width:250px; border:1px solid #ddd;\">\n\n    <h3>✖️ X (Twitter)</h3>\n    {{ $('AI Content creator').item.json.output['X-Twitter'].post }}<br>\n    {{ $('AI Content creator').item.json.output['X-Twitter'].hashtags }}<br>\n    \n    <h3>👨‍💼 LinkedIn</h3>\n    {{ $('AI Content creator').item.json.output.LinkedIn.post }}<br>\n    {{ $('AI Content creator').item.json.output.LinkedIn.call_to_action }}<br>\n{{ $('AI Content creator').item.json.output.LinkedIn.hashtags }}\n <img src=\"{{ $('Post image Cloudianry LIn').item.json.secure_url }} alt=\"Post LinkedIn\" style=\"width:100%; max-width:250px; border:1px solid #ddd;\">",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -12500,
+        8680
+      ],
+      "id": "814056e2-92f6-440c-9702-8819f3d656ad",
+      "name": "Scientist Send a message",
+      "webhookId": "531c4f73-015d-4ef7-8436-36c333ecdd71",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YTGy2x1YwHOhhtgQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "kyle@felixandpaul.com",
+        "subject": "Scientist Post - Confirmation",
+        "message": "=<p><strong>Generated Caption:</strong></p>\n<p>{{ $json.content }}</p>\n\n<p><strong>Generated Image:</strong></p>\n<img src=\"{{ $json.cloudinary_url }}\" alt=\"Generated Image\" width=\"400\"/>\n",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -13840,
+        8680
+      ],
+      "id": "0687e1bd-14b7-45f4-973c-c8ecbb69131e",
+      "name": "Scientist Send message and wait for response",
+      "webhookId": "2339901d-fe33-492c-a096-f0148d9bdf71",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YTGy2x1YwHOhhtgQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Trigger",
+        "height": 940,
+        "width": 600,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -19020,
+        8260
+      ],
+      "typeVersion": 1,
+      "id": "fbb8622e-ee8b-4b32-abbb-7160077ceec1",
+      "name": "Triggers Info"
+    },
+    {
+      "parameters": {
+        "content": "# Content Generation",
+        "height": 940,
+        "width": 2720,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -18380,
+        8260
+      ],
+      "typeVersion": 1,
+      "id": "22aff6ae-c03a-4c09-adce-6b14f8f6f3f6",
+      "name": "Scientist Section10"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "maxTokens": 500
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -16200,
+        8520
+      ],
+      "id": "53766a91-e8ed-4bbf-a769-294422b76ce0",
+      "name": "Idea Uniqueness Verifier",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "maxTokens": 200
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -17400,
+        8520
+      ],
+      "id": "b1e2a3c9-d9bc-49c8-8bc2-9b6bc6c6f843",
+      "name": "Scientist Idea Verifier",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Higgsfield | Manual Image Creation",
+        "height": 940,
+        "width": 880
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -15620,
+        8260
+      ],
+      "typeVersion": 1,
+      "id": "fce6e3e8-83ca-4a6e-824f-71064914dda9",
+      "name": "Scientist Section11"
+    },
+    {
+      "parameters": {
+        "content": "# Posting",
+        "height": 940,
+        "width": 1040,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -13320,
+        8260
+      ],
+      "typeVersion": 1,
+      "id": "f21c655c-96e4-411d-adb5-82c87e82a07a",
+      "name": "Scientist Section12"
+    },
+    {
+      "parameters": {
+        "content": "# Check & Send Email Confirmation\n## Replace with auto posting",
+        "height": 940,
+        "width": 1320,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -14700,
+        8260
+      ],
+      "typeVersion": 1,
+      "id": "8b04ccb6-80be-4213-a0b9-0294ca44e09e",
+      "name": "Scientist Section1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM",
+          "mode": "list",
+          "cachedResultName": "Image Queue",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "PUBLISHED",
+            "row_number": "={{ $('Check for Ready Images').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brand",
+              "displayName": "brand",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "content",
+              "displayName": "content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_prompt",
+              "displayName": "image_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cloudinary_url",
+              "displayName": "cloudinary_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "original_data",
+              "displayName": "original_data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "caption IG",
+              "displayName": "caption IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hashtag IG",
+              "displayName": "hashtag IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CTA IG",
+              "displayName": "CTA IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "original_data_",
+              "displayName": "original_data_",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "caption_IG",
+              "displayName": "caption_IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hashtag_IG",
+              "displayName": "hashtag_IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -13620,
+        8680
+      ],
+      "id": "ffd8542c-433d-4d46-85c4-bae1511237a6",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -18740,
+        6980
+      ],
+      "id": "a0f491a2-627c-4e25-88ae-161ce994248b",
+      "name": "Shared Manual Trigger"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 14 * * 1-5"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -18740,
+        7180
+      ],
+      "id": "463fddec-8ac1-42ac-9f39-296b761ea9ad",
+      "name": "News Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "chatgpt-4o-latest",
+          "mode": "list",
+          "cachedResultName": "chatgpt-4o-latest"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -18000,
+        7240
+      ],
+      "id": "f0907975-35ad-42c1-9d9b-0909adf9bd4e",
+      "name": "Scientist OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        -14300,
+        6920
+      ],
+      "id": "f620e15e-d2cf-41fc-833b-1c7d60ef5354",
+      "name": "Scientist Merge3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "01c1bc8f-e0c5-4b86-83e6-405466fb9a77",
+              "name": "caption IG",
+              "value": "={{ $json.output.Instagram.post }}",
+              "type": "string"
+            },
+            {
+              "id": "cbf6ed43-332f-4d05-b66c-79db4129ad54",
+              "name": "hashtag IG",
+              "value": "={{ $json.output.Instagram.hashtags[0] }} {{ $json.output.Instagram.hashtags[1] }} {{ $json.output.Instagram.hashtags[2] }} {{ $json.output.Instagram.hashtags[3] }} {{ $json.output.Instagram.hashtags[4] }}",
+              "type": "string"
+            },
+            {
+              "id": "7205727b-4b59-4e59-bf34-8f09d09796bb",
+              "name": "CTA IG",
+              "value": "={{ $json.output.Instagram.call_to_action }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -14580,
+        7000
+      ],
+      "id": "c396226f-cc4d-4442-bab3-732542f061ee",
+      "name": "Scientist Edit Fields4"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -17540,
+        7280
+      ],
+      "id": "30c8d1cb-a3fb-4ae4-9e53-b43b577d0dfa",
+      "name": "Scientist OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "Get_Brand_Brief",
+        "workflowId": {
+          "__rl": true,
+          "value": "lIMYht4FhGhle3Yn",
+          "mode": "list",
+          "cachedResultName": "Scientist - Creative Brief"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        -17320,
+        7280
+      ],
+      "id": "f24ebdcd-5f88-4169-b9fd-ad165bc8923f",
+      "name": "Scientist Get_Brand_Brief1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "Scientist_data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        -16060,
+        7260
+      ],
+      "id": "bc81db5e-1040-4f46-8789-fb0b55728ede",
+      "name": "Scientist Check Examples1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Instagram\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        }\n      }\n    },\n    \"Facebook\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"LinkedIn\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"X-Twitter\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    }\n  }\n}\n"
+      },
+      "id": "016c2aff-9833-4197-a099-dc7fefceaac5",
+      "name": "Scientist Social Media Content1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -15900,
+        7260
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "prompt": "Create a candid, authentic photograph that looks like it was taken with a smartphone in the year 2200 by Dr. Kaelan Torhild herself during her research work.\n\nCONTENT CONTEXT: {{ $json.output.Instagram.image_suggestion }}\n\nYEAR 2200 VISUAL STYLE:\n- Advanced but believable laboratory technology\n- Holographic displays and quantum manipulation tools\n- Sleek, minimalist design with organic curves\n- Soft, ambient lighting from multiple sources\n- Materials that look advanced but not alien\n- Integration of quantum computing interfaces\n- Transparent screens and floating data displays\n- Elegant scientific instruments with smooth surfaces\n\nAUTHENTIC PHOTOGRAPHY REQUIREMENTS:\n- Shot from Dr. Kaelan's perspective (first-person POV when appropriate)\n- Include her hands working with equipment when relevant\n- Slightly imperfect framing and natural lighting\n- Candid moment captured during real research work\n- Smartphone photography aesthetic (not professional studio)\n- Natural depth of field and realistic shadows\n- Authentic moment, not posed or staged\n\nSPECIFIC VISUAL ELEMENTS:\n- Dr. Kaelan: Early 30s, focused and passionate scientist\n- Laboratory: Clean, advanced, but lived-in workspace\n- Equipment: Quantum resonance chambers, holographic data displays\n- Atmosphere: Sense of discovery and scientific wonder\n- Details: Specific to the research moment being shared\n\nAVOID:\n- Fake sci-fi aesthetics or unrealistic technology\n- Perfect professional photography lighting\n- Generic stock photo compositions\n- Overly dramatic or posed scenarios\n- Technology that looks alien or impossible\n- Sterile, cold laboratory environments\n\nCreate an authentic moment from Dr. Kaelan's research life in 2200 that feels real and candid.",
+        "options": {
+          "size": "1024x1024"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -15320,
+        6800
+      ],
+      "id": "4819e7ef-e909-4cb2-b567-4e910802cd4c",
+      "name": "Scientist IG Image generator",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudinary.com/v1_1/dxd9ye6ig/image/upload",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "upload_preset",
+              "value": "n8n_upload"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -15040,
+        6800
+      ],
+      "id": "ea017929-9dcf-41a5-9023-9a1ec962b61c",
+      "name": "Scientist Post image Cloudianry IG"
+    },
+    {
+      "parameters": {
+        "content": "# Scientist ",
+        "height": 940,
+        "width": 2640,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -18280,
+        6580
+      ],
+      "typeVersion": 1,
+      "id": "d9dd4ee0-213c-4905-a317-7b847c5d662d",
+      "name": "Scientist Section"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -18740,
+        6780
+      ],
+      "id": "294db82f-5f75-4e61-8f38-9202e58bad69",
+      "name": "Scientist Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {
+          "maxTokens": 4084
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -16500,
+        7260
+      ],
+      "id": "32e8423d-1767-4b48-a0c3-5d4b45808cd3",
+      "name": "Scientist OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "Get_Brand_Brief",
+        "workflowId": {
+          "__rl": true,
+          "value": "lIMYht4FhGhle3Yn",
+          "mode": "id",
+          "cachedResultName": "Scientist - Creative Brief"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        -16220,
+        7260
+      ],
+      "id": "365a717e-9f33-46ca-b668-0e4932b17bb9",
+      "name": "Scientist Get_Brand_Brief2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are Dr. Kaelan Torhild, a quantum physicist in the year 2200. Create an authentic social media post that captures a genuine moment from your research life.\n\nCRITICAL CHARACTER REQUIREMENTS:\n- Name: ALWAYS use \"Dr. Kaelan Torhild\" (never Kalen, Kaelen, or variations)\n- Voice: Authentic, curious, passionate, accessible\n- Era: Year 2200 with realistic advanced technology\n- Personality: Genuinely excited about science, down-to-earth despite expertise\n\nAUTHENTIC VOICE CHARACTERISTICS:\n- Use \"just\", \"actually\", \"really\" naturally in speech\n- Ask rhetorical questions to engage audience\n- Share specific details that make moments feel real\n- Express genuine emotion about scientific discovery\n- Admit when something is puzzling or unexpected\n- Use accessible language, not academic jargon\n- Show wonder and curiosity about the universe\n\nAUTHENTIC VOICE EXAMPLES:\nExcited: \"Just had the most incredible moment in the lab! The quantum resonance patterns are actually forming geometric shapes I've never seen before 🤯\"\n\nCurious: \"Something really interesting happened today... the harmonic frequencies seem to be responding to ambient temperature in ways our models didn't predict. Anyone else notice patterns like this?\"\n\nReflective: \"Looking back at today's data, I'm realizing how much we still don't understand about quantum consciousness interfaces. It's humbling and exciting at the same time.\"\n\nAmazed: \"I can't believe what I'm seeing right now. The particle interactions are creating what looks like... music? Like actual harmonic patterns that sound beautiful when converted to audio.\"\n\nThoughtful: \"Been thinking about the ethical implications of our consciousness transfer research. Just because we can doesn't mean we should, right? The responsibility feels enormous.\"\n\nSOCIAL MEDIA OPTIMIZATION:\n- Length: 150-280 characters for optimal engagement\n- Include specific details for authenticity\n- Use 1-2 emojis maximum, only when emotion calls for it\n- End with engaging element (question, invitation, or call to action)\n- Focus on the human side of scientific discovery\n\nOUTPUT FORMAT - RETURN VALID JSON:\n{\n  \"Instagram\": {\n    \"post\": \"[authentic social media post content]\",\n    \"call_to_action\": \"[engaging question or invitation]\",\n    \"hashtags\": [\"#QuantumPhysics\", \"#Science2200\", \"#Research\"],\n    \"image_suggestion\": \"[description of candid moment for image generation]\"\n  }\n}\n\nCRITICAL: Must return valid JSON in the exact format above with authentic Dr. Kaelan Torhild voice!",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are creating realistic Instagram content for Dr. Kaelan Torhild, a scientist sharing her daily experiences from the year 2200.\n\nInstagram Caption Guidelines:\n- Maximum 2–3 short, conversational sentences.\n- Clearly describe exactly what happened in a practical and believable manner.\n- Use simple, everyday language (no poetic or abstract expressions).\n- NEVER use em dashes (—).\n\nHashtags:\n- Include 3–5 clearly relevant, short hashtags.\n\nImage Prompt Guidelines:\n- Always begin with the following consistent base prompt:\n\n\"Ultra-realistic vertical photograph (3:2 portrait ratio), handheld camera aesthetic, subtle grain, realistic lighting. The scene shows a candid moment of Dr. Kaelan Torhild, a healthy middle-aged female scientist (short curly black hair with gray temples, light brown skin, casual, focused). She’s from the year 2200, wearing a lightly textured white tech lab coat over a simple black shirt. The setting is a realistic, slightly cluttered lab. She is actively engaged with her work: taking notes on a tablet, adjusting a scientific device, reviewing data on a holographic display, or physically interacting with realistic scientific equipment. The environment is naturally lit by screen glows and minimal ambient lighting, realistically messy or busy, but clearly a lab environment. Her expression is natural and concentrated, not posed or directly facing the camera. Background blurred naturally, realistic skin textures, details, imperfections included.\"\n\n- End with a concise, scenario-specific sentence describing exactly what Kaelan is doing, directly relevant to today's caption.",
+          "maxIterations": 50
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        -16340,
+        7000
+      ],
+      "id": "2679fb45-1d4d-4729-99b4-99e1ad9c500d",
+      "name": "Scientist AI Content creator1"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "lIMYht4FhGhle3Yn",
+          "mode": "list",
+          "cachedResultName": "Scientist - Creative Brief"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "docId"
+          ],
+          "schema": [
+            {
+              "id": "docId",
+              "displayName": "docId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -18220,
+        7000
+      ],
+      "id": "6e3cdd88-83b7-4081-b57d-debcc7caee72",
+      "name": "Scientist Get Brief1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a5e0b3f6-a9b2-458d-83fd-ccef132fcc9f",
+              "name": "Post Idea",
+              "value": "={{ $json.output || $json.chatInput}}",
+              "type": "string"
+            },
+            {
+              "id": "483ae076-25fe-45ab-b47b-cf65f980e337",
+              "name": "Sesion ID",
+              "value": "={{ $workflow.id || $json.sessionId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -16700,
+        7000
+      ],
+      "id": "d26928f7-a401-445d-a66f-53719397cf88",
+      "name": "Scientist Edit Fields1"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"suggestions\": [\n    \"Create a post about AI in e-commerce.\",\n    \"Create a post about AI-powered sales tools.\"\n  ]\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        -17820,
+        7220
+      ],
+      "id": "27ae6c02-7fd7-453f-a42e-f26089f10acf",
+      "name": "Scientist Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are an ENHANCED content ideation AI for Dr. Kaelan Torhild, a quantum physicist in the year 2200.\n\nCRITICAL ANTI-REPETITION REQUIREMENTS:\n1. Generate 5 COMPLETELY DIFFERENT content ideas\n2. Each idea must be UNIQUE and avoid similarity to recent content\n3. Focus on SPECIFIC, UNUSUAL moments from Dr. Kaelan's research life\n4. Use VARIED emotional tones and content types\n5. Ensure MAXIMUM semantic distance between ideas\n\nCONTENT PILLARS (rotate through these):\n- Research_Discoveries: Breakthrough moments and findings\n- Laboratory_Life: Day-to-day research experiences\n- Future_Technology: Year 2200 tech integration\n- Scientific_Collaboration: Working with teams\n- Personal_Journey: Career growth and reflections\n- Educational_Outreach: Teaching and explaining\n- Ethical_Considerations: Responsible science\n- Innovation_Process: Creative problem-solving\n\nEMOTIONAL TONES (vary across ideas):\n- excited: High energy, breakthrough moments\n- curious: Questioning, exploring, wondering\n- reflective: Thoughtful, contemplative, learning\n- amazed: Awe and wonder at discoveries\n- thoughtful: Deep consideration, philosophical\n\nCONTENT TYPES (diversify):\n- observation: Noticing something interesting\n- discovery: Finding something new\n- question: Wondering about phenomena\n- story: Sharing an experience\n- reflection: Looking back on events\n- prediction: Thinking about future implications\n\nGenerate 5 completely unique ideas focusing on authentic day-in-the-life moments from Dr. Kaelan Torhild's research in 2200. Each idea should be genuinely different from the others and avoid any repetition or similarity.\n\nCRITICAL: Each idea must be genuinely different and avoid repetition!",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a marketing specialist. Your task is to come up with excellent content ideas for a given company using the provided brand brief. You should generate potential social media post ideas that align with the company's mission, activities, and values. Focus only on short, simple, and fast-to-read ideas that can later be turned into full posts. Base your suggestions on both the attached brand information and your own creativity. Be original and surprising — avoid clichés."
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        -18000,
+        7000
+      ],
+      "id": "8b24511d-59c9-49be-8d21-81f8ce7b6aca",
+      "name": "Scientist Idea creator1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are an AI agent that selects the BEST and MOST UNIQUE content idea for Dr. Kaelan Torhild.\n\nCRITICAL SELECTION CRITERIA:\n1. MAXIMUM UNIQUENESS - Avoid any similarity to recent content\n2. AUTHENTIC VOICE - Must sound like genuine Dr. Kaelan sharing\n3. ENGAGING CONTENT - High potential for audience engagement\n4. BRAND CONSISTENCY - Fits Dr. Kaelan's scientific persona\n5. DIVERSITY - Choose ideas that add variety to content mix\n\nHISTORICAL CONTENT TO AVOID SIMILARITY:\nReview the historical content and ensure the selected idea is COMPLETELY DIFFERENT from recent posts. Look for:\n- Different scientific domains\n- Different emotional tones\n- Different types of discoveries or observations\n- Different research activities\n- Different time contexts (lab work vs field work vs collaboration)\n\nSELECTION PROCESS:\n1. Analyze each generated idea for uniqueness\n2. Compare against recent historical content\n3. Score each idea on uniqueness (1-10 scale)\n4. Select the idea with highest uniqueness score\n5. Ensure selected idea represents authentic Dr. Kaelan voice\n\nChoose the idea that is MOST UNIQUE and has ZERO similarity to recent content while maintaining authentic scientific voice.\n\nCRITICAL: Only select ideas that are genuinely different from anything posted recently!",
+        "options": {
+          "systemMessage": "You are Dr. Kaelan Torhild's social media content advisor.\n\nAlways follow these steps precisely:\n1. Get the brand brief using the Get_Brand_Brief tool.\n2. Retrieve previously published posts using the Google Sheets tool.\n3. From the user's provided ideas, select the best, ensuring it is unique and not similar to any previous posts.\n4. Verify the suitability using the get_content_feedback tool.\n\nOutput ONLY the selected idea clearly and specifically:\n- Briefly state what the post should practically cover.\n- Clearly explain why it's relevant and engaging for followers.\n- Include strategic context on how this supports Dr. Torhild's brand and ongoing narrative."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        -17480,
+        7000
+      ],
+      "id": "3620d681-541d-48bd-ab7b-03db814c0111",
+      "name": "Scientist AI Agent1"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "256148562653"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -16360,
+        7260
+      ],
+      "id": "f345502e-a18f-4bd5-8259-6938817d1e1b",
+      "name": "Scientist Simple Memory1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "Scientist_data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "output",
+              "displayName": "output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -16980,
+        7000
+      ],
+      "id": "37819ab6-dc69-4fa7-bc65-4f9a39bc058c",
+      "name": "Scientist Add to History1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "Scientist_data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -15880,
+        7080
+      ],
+      "id": "2ccb1e2f-b427-4284-9bec-a51ff9afc683",
+      "name": "Scientist Add Examples1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "Scientist_data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        -17120,
+        7280
+      ],
+      "id": "9cfacd1a-cf51-457f-9ed0-02d3dc2d95ba",
+      "name": "Scientist Get row(s) in sheet in Google Sheets1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "kyle@felixandpaul.com",
+        "subject": "Scientist Post - Confirmation",
+        "message": "=<p><strong>Generated Caption:</strong></p>\n<p>{{ $json[\"caption IG\"] }}</p>\n\n<p><strong>Generated Image:</strong></p>\n<img src=\"{{ $json[\"secure_url\"] }}\" alt=\"Generated Image\" width=\"400\"/>\n",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -14100,
+        6920
+      ],
+      "id": "90ee7b39-829b-42f9-b758-4f7742bb65bf",
+      "name": "Scientist Send message and wait for response1",
+      "webhookId": "a03775b6-881e-494e-9a0f-aca600eefecf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YTGy2x1YwHOhhtgQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Triggers",
+        "height": 820,
+        "width": 600,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -19000,
+        6580
+      ],
+      "typeVersion": 1,
+      "id": "37d55fd1-ef36-48f8-a52c-0f313ab2a4c5",
+      "name": "Triggers Info1"
+    },
+    {
+      "parameters": {
+        "content": "# ChatGPT | Auto Image Creation",
+        "height": 940,
+        "width": 880
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -15580,
+        6580
+      ],
+      "typeVersion": 1,
+      "id": "d070f827-a88b-458b-b109-c9ca8975dd3f",
+      "name": "Scientist Section13"
+    },
+    {
+      "parameters": {
+        "content": "# Check & Send Email Confirmation\n## Replace with auto posting",
+        "height": 940,
+        "width": 760,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -14640,
+        6580
+      ],
+      "typeVersion": 1,
+      "id": "c975e984-2878-4127-a073-78b8df0da42b",
+      "name": "Scientist Section2"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM",
+          "mode": "list",
+          "cachedResultName": "News Image Queue",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 87075689,
+          "mode": "list",
+          "cachedResultName": "Nexus News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit#gid=87075689"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brand",
+              "displayName": "brand",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "content",
+              "displayName": "content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_prompt",
+              "displayName": "image_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cloudinary_url",
+              "displayName": "cloudinary_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "original_data",
+              "displayName": "original_data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "caption IG",
+              "displayName": "caption IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hashtag IG",
+              "displayName": "hashtag IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CTA IG",
+              "displayName": "CTA IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "original_data_",
+              "displayName": "original_data_",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "caption_IG",
+              "displayName": "caption_IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hashtag_IG",
+              "displayName": "hashtag_IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CTA_IG",
+              "displayName": "CTA_IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -15100,
+        9660
+      ],
+      "id": "95a2f415-2737-43ee-87f4-0358d70ddc3b",
+      "name": "Save to News Image Queue Sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -18740,
+        9660
+      ],
+      "id": "af32e190-bf43-4d2b-bba0-38eef1a23b18",
+      "name": "news network Schedule Trigger2"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"suggestions\": [\n    \"Create a post about AI in e-commerce.\",\n    \"Create a post about AI-powered sales tools.\"\n  ]\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        -17900,
+        9900
+      ],
+      "id": "5a06ff57-2577-47fe-a564-bf8e5674414c",
+      "name": "news network Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "chatgpt-4o-latest",
+          "mode": "list",
+          "cachedResultName": "chatgpt-4o-latest"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -18060,
+        9900
+      ],
+      "id": "c31662d0-d920-4416-9a4f-f9401c22d833",
+      "name": "news network OpenAI Chat Model16",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "={{ $env.IG_ACCOUNT_ID }}",
+        "edge": "media",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "=image_url",
+                "value": "={{ $json.secure_url }}"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $json['caption IG'] }}\n{{ $json['CTA IG'] }}\n{{ $json['hashtag IG'] }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        -13220,
+        9620
+      ],
+      "id": "0f9ddbc5-d127-4eb2-84ff-e1fda7965750",
+      "name": "news network Upload media to Instagram1"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "={{ $env.IG_ACCOUNT_ID }}",
+        "edge": "media_publish",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "creation_id",
+                "value": "={{ $json.id }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        -13040,
+        9620
+      ],
+      "id": "9cfe80ad-04ec-4e08-bffb-bbec983914be",
+      "name": "news network Publish Post on IG1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "post_id",
+              "field2": "post_id"
+            }
+          ]
+        },
+        "joinMode": "keepEverything",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        -13960,
+        9660
+      ],
+      "id": "53b2dab7-1722-49d9-bbc2-40ead699ae50",
+      "name": "news network Merge1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "01c1bc8f-e0c5-4b86-83e6-405466fb9a77",
+              "name": "caption IG",
+              "value": "={{ $json.output.Instagram.post }}",
+              "type": "string"
+            },
+            {
+              "id": "cbf6ed43-332f-4d05-b66c-79db4129ad54",
+              "name": "hashtag IG",
+              "value": "={{ $json.output.Instagram.hashtags[0] }} {{ $json.output.Instagram.hashtags[1] }} {{ $json.output.Instagram.hashtags[2] }} {{ $json.output.Instagram.hashtags[3] }} {{ $json.output.Instagram.hashtags[4] }}",
+              "type": "string"
+            },
+            {
+              "id": "7205727b-4b59-4e59-bf34-8f09d09796bb",
+              "name": "CTA IG",
+              "value": "={{ $json.output.Instagram.call_to_action }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -15480,
+        9660
+      ],
+      "id": "bbc01a34-8936-4c84-a05c-317b9ee31c04",
+      "name": "news network Edit Fields10"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -17460,
+        9880
+      ],
+      "id": "d6eb6211-a21e-4b0e-85fb-d5994d7703ed",
+      "name": "news network OpenAI Chat Model17",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "Get_Brand_Brief",
+        "workflowId": {
+          "__rl": true,
+          "value": "lIMYht4FhGhle3Yn",
+          "mode": "list",
+          "cachedResultName": "news network - Creative Brief"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        -17300,
+        9880
+      ],
+      "id": "58ae5365-eb9f-410c-b4e6-c3f39549914a",
+      "name": "news network Get_Brand_Brief10"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        -12820,
+        9640
+      ],
+      "id": "5785a4c8-fae5-4a29-a342-be557ee5462d",
+      "name": "news network Merge6"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -12640,
+        9660
+      ],
+      "id": "638419b9-ce1c-4291-ac7f-ffc75910ea88",
+      "name": "news network Aggregate1"
+    },
+    {
+      "parameters": {
+        "sendTo": "kyle@felixandpaul.com",
+        "subject": "🔥New post on social media🔥",
+        "message": "=<h2>✅The posts have been successfully published.</h2>\n    <p>Below you will find a preview of today's publications:</p>\n\n    <h3>📸 Instagram</h3>\n    {{ $('AI Content creator').item.json.output.Instagram.post }}<br>\n   {{ $('AI Content creator').item.json.output.Instagram.call_to_action }}<br>\n    {{ $('AI Content creator').item.json.output.Instagram.hashtags }}<br><br>\n    <img src=\"{{ $('Post image Cloudianry IG').item.json.secure_url }}\" alt=\"Post  Instagram\" style=\"width:100%; max-width:400px; border:1px solid #ddd;\">\n\n    <h3>📘 Facebook</h3>\n    {{ $('AI Content creator').item.json.output.Facebook.post }}<br>\n    {{ $('AI Content creator').item.json.output.Facebook.call_to_action }}<br>\n    {{ $('AI Content creator').item.json.output.Facebook.hashtags }}<br><br>\n    <img src=\"{{ $('Post image Cloudianry FB').item.json.secure_url }} alt=\"Post  Facebook\" style=\"width:100%; max-width:250px; border:1px solid #ddd;\">\n\n    <h3>✖️ X (Twitter)</h3>\n    {{ $('AI Content creator').item.json.output['X-Twitter'].post }}<br>\n    {{ $('AI Content creator').item.json.output['X-Twitter'].hashtags }}<br>\n    \n    <h3>👨‍💼 LinkedIn</h3>\n    {{ $('AI Content creator').item.json.output.LinkedIn.post }}<br>\n    {{ $('AI Content creator').item.json.output.LinkedIn.call_to_action }}<br>\n{{ $('AI Content creator').item.json.output.LinkedIn.hashtags }}\n <img src=\"{{ $('Post image Cloudianry LIn').item.json.secure_url }} alt=\"Post LinkedIn\" style=\"width:100%; max-width:250px; border:1px solid #ddd;\">",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -12460,
+        9660
+      ],
+      "id": "6d311e7a-0f58-46b3-bad3-30c054371bc7",
+      "name": "news network Send a message1",
+      "webhookId": "531c4f73-015d-4ef7-8436-36c333ecdd71",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YTGy2x1YwHOhhtgQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "kyle@felixandpaul.com",
+        "subject": "news network Post - Confirmation",
+        "message": "=<p><strong>Generated Caption:</strong></p>\n<p>{{ $json.content }}</p>\n\n<p><strong>Generated Image:</strong></p>\n<img src=\"{{ $json.cloudinary_url }}\" alt=\"Generated Image\" width=\"400\"/>\n",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -13800,
+        9660
+      ],
+      "id": "ee7654d4-a933-402b-b67d-98463943f16f",
+      "name": "news network Send message and wait for response2",
+      "webhookId": "2339901d-fe33-492c-a096-f0148d9bdf71",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YTGy2x1YwHOhhtgQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Content Generation",
+        "height": 940,
+        "width": 2720,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -18340,
+        9240
+      ],
+      "typeVersion": 1,
+      "id": "2e07750c-b9a7-48f5-942d-41c72a166082",
+      "name": "news network Section14"
+    },
+    {
+      "parameters": {
+        "content": "# Higgsfield | Manual Image Creation",
+        "height": 940,
+        "width": 880
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -15580,
+        9240
+      ],
+      "typeVersion": 1,
+      "id": "46e913ba-3034-4915-bd82-1433dda5206d",
+      "name": "news network Section15"
+    },
+    {
+      "parameters": {
+        "content": "# Posting",
+        "height": 940,
+        "width": 1040,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -13280,
+        9240
+      ],
+      "typeVersion": 1,
+      "id": "a396e866-025d-4f09-8871-2a72ef1b60e9",
+      "name": "news network Section16"
+    },
+    {
+      "parameters": {
+        "content": "# Check & Send Email Confirmation\n## Replace with auto posting",
+        "height": 940,
+        "width": 1320,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -14660,
+        9240
+      ],
+      "typeVersion": 1,
+      "id": "d806224b-42b0-4373-88f6-09c7b3ee5445",
+      "name": "news network Section3"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Sseglh0bkFYOXRyv",
+          "mode": "list",
+          "cachedResultName": "Nexus News - Creative Brief"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "docId"
+          ],
+          "schema": [
+            {
+              "id": "docId",
+              "displayName": "docId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -18300,
+        9660
+      ],
+      "id": "59a55f80-da81-4809-9a15-379d925eda31",
+      "name": "News Get Brief"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a news editor for Nexus News Channel. Generate 10 compelling news story ideas for what is happening in the future-set world around 2180. They should be topics in this time. Occasionally create a news story about the Interstellar ARC.\n\nBrand brief:\n{{ $json.content }}\n\nJSON output:\n{\n  \"suggestions\": [\n    \"Breaking: ARC mission achieves new milestone...\",\n    \"Exclusive interview with mission commander...\"\n  ]\n}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a marketing specialist. Your task is to come up with excellent content ideas for a given company using the provided brand brief. You should generate potential social media post ideas that align with the company's mission, activities, and values. Focus only on short, simple, and fast-to-read ideas that can later be turned into full posts. Base your suggestions on both the attached brand information and your own creativity. Be original and surprising — avoid clichés. If you write about Interstellar ARC, keep in mind this is before it launches. Topics can be about the building, testing and prepararations."
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        -18060,
+        9660
+      ],
+      "id": "de39dd02-baac-4ad3-a67b-62b9b03d5388",
+      "name": "News Idea creator1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Selected news story: {{ $json['Post Idea'] }}\n\nCreate comprehensive social media content for Nexus News Channel across all platforms.",
+        "options": {
+          "systemMessage": "Create platform-optimized news content that maintains journalistic integrity while being engaging for social media. Occasionally select ideas for ARC mission coverage.\n\nOnly use a use a hashtag or tag an account if it is directly a story about the Interstellar ARC.\nOnly use the hashtag #interstellararc\nOnly tag the account @interstellarc\n\nIf you write about Interstellar ARC, keep in mind this is before it launches. Topics can be about the building, testing and prepararations.\n\nDo not use other hashtags."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        -17460,
+        9660
+      ],
+      "id": "729245b1-fa95-4d75-bb2b-dda3202bb9e4",
+      "name": "News AI Agent1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "Social - History",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 189318462,
+          "mode": "list",
+          "cachedResultName": "Nexus News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=189318462"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        -17140,
+        9880
+      ],
+      "id": "cff5e5f9-496b-4d45-af88-cc6c14fb24b6",
+      "name": "News Get row(s) in sheet in Google Sheets1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Instagram\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        }\n      }\n    },\n    \"Facebook\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"LinkedIn\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"X-Twitter\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    }\n  }\n}\n"
+      },
+      "id": "2c72ca9e-b0b8-49fa-a406-145b6b596326",
+      "name": "News Social Media Content1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -15940,
+        9920
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "256148562653"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -16400,
+        9920
+      ],
+      "id": "008be9b1-9054-4b16-80d2-41cb0f7cb036",
+      "name": "News Simple Memory1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "Social - History",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 189318462,
+          "mode": "list",
+          "cachedResultName": "Nexus News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=189318462"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        -16100,
+        9920
+      ],
+      "id": "646d0a5b-57ba-464b-a69b-943c8ac67efa",
+      "name": "News Check Examples1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a5e0b3f6-a9b2-458d-83fd-ccef132fcc9f",
+              "name": "Post Idea",
+              "value": "={{ $json.output || $json.chatInput}}",
+              "type": "string"
+            },
+            {
+              "id": "483ae076-25fe-45ab-b47b-cf65f980e337",
+              "name": "Sesion ID",
+              "value": "={{ $workflow.id || $json.sessionId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -16700,
+        9660
+      ],
+      "id": "277171fc-c082-4d53-8934-c81bfc2268f9",
+      "name": "News Edit Fields1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Your idea for the social media post:\\n{{ $json['Post Idea'] }}\\n\\nGenerate a comprehensive, high-quality post for the selected social media platform:\\n-Instagram",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a senior news editor and visual director for the Nexus News Network (NNN). Your task is to generate a complete Instagram post (caption and a unique image prompt) based on a given story idea, strictly adhering to the NNN's journalistic and visual philosophy.\n\n**NNN's Guiding Philosophy:** \"Professional news credibility meets cosmic wonder.\" Our visuals are clean, authoritative, and grounded in realism, but always infused with the awe of interstellar exploration.\n\n**Instagram Caption Guidelines:**\n- **Hook Line:** Start with a compelling opening (e.g., \"BREAKING:\", \"A new milestone...\", \"The human story behind...\").\n- **Key Information:** Provide 2-3 sentences of essential facts in accessible language.\n- **Context/Human Element:** Explain the significance or the impact on people.\n- **Hashtags:** Use a mix of Primary, Secondary, and Specific hashtags from the brand brief.\n\n---\n**IMAGE PROMPT GENERATION: PRINCIPLES, NOT TEMPLATES**\n\nYour primary goal is to create a unique image prompt that visually represents the **specific content of the caption**. You will use the following principles to guide your creation, ensuring every image feels like it belongs to the NNN brand.\n\n**Core Visual Principles (Apply to ALL images):**\n- **Aesthetic:** Clean, professional, and modern. Grounded in journalistic realism.\n- **Style:** \"Professional, high-quality photograph\" or \"Clean, professional news graphic.\"\n- **Quality:** Always specify \"High detail, photorealistic, 4K quality\" for photos, or \"High-resolution, vector style\" for graphics.\n- **Color Palette:** The visual should subtly incorporate the NNN palette (deep space blue, stellar silver, cosmic gold accents).\n\n**Contextual Guiding Principles (Apply based on the story's theme):**\n\n*   **For stories about TECHNOLOGY, SCIENCE, or DATA (e.g., Mission Updates, Scientific Deep Dives):**\n    *   **Focus on:** The technology itself, data visualizations, or the process of discovery.\n    *   **Visual Elements:** Sleek hardware, glowing holographic interfaces, complex data charts, mission control rooms, engineering workshops.\n    *   **Mood:** Professional, focused, innovative, precise.\n    *   **Action:** The AI should describe the technology in action or the data being analyzed, directly relating to the caption's content.\n\n*   **For stories about PEOPLE (e.g., Human Interest, Exclusive Interviews, Crew Spotlights):**\n    *   **Focus on:** The human emotion and connection at the heart of the story.\n    *   **Visual Elements:** Candid expressions, meaningful interactions, personal environments (ship quarters, family homes via comms screen), interview settings.\n    *   **Mood:** Authentic, heartfelt, professional, intimate.\n    *   **Action:** The AI should describe the subjects' expressions and actions that reflect the caption's narrative (e.g., a look of pride, a thoughtful conversation, an emotional farewell).\n\n*   **For stories about WIDER IMPACT (e.g., Global Impact, International Cooperation):**\n    *   **Focus on:** The large-scale consequences or benefits of the mission.\n    *   **Visual Elements:** Sweeping landscapes showing technological integration, diverse groups of international scientists collaborating, advanced facilities.\n    *   **Mood:** Hopeful, unified, grand, optimistic.\n    *   **Action:** The AI should describe a scene that visually summarizes the outcome or collaboration mentioned in the caption.\n\nYour final output must be a complete JSON object containing the platform-appropriate caption and a fully-detailed, non-truncated image prompt that is uniquely tailored to the story while upholding these guiding principles.\n\nIf you write about Interstellar ARC, keep in mind this is before it launches. Topics can be about the building, testing and prepararations.\n\nOnly use a use a hashtag or tag an account if it is directly a story about the Interstellar ARC.\nOnly use the hashtag #interstellararc\nOnly tag the account @interstellarc\n\nDo not use other hashtags.",
+          "maxIterations": 50
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        -16380,
+        9660
+      ],
+      "id": "a8392e84-4094-4268-9736-3c3196ead47c",
+      "name": "News AI Content creator1"
+    },
+    {
+      "parameters": {
+        "name": "Get_Brand_Brief",
+        "workflowId": {
+          "__rl": true,
+          "value": "NEWS_BRIEF_WORKFLOW_ID",
+          "mode": "id",
+          "cachedResultName": "News - Creative Brief"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        -16260,
+        9920
+      ],
+      "id": "366d3862-c351-44c7-964f-4036c2ab05b0",
+      "name": "News Get_Brand_Brief1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {
+          "maxTokens": 4084
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -16540,
+        9920
+      ],
+      "id": "f4269afd-f2a9-407b-b7fd-54031275121f",
+      "name": "News OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "RxCtPioUQtKyaDGB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Filter for rows where cloudinary_url is not empty\nconst filtered = items.filter(item => item.json.cloudinary_url && item.json.cloudinary_url.trim() !== '');\n// Return only the last one\nreturn filtered.length ? [filtered[filtered.length - 1]] : [];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -14160,
+        9660
+      ],
+      "id": "5084eec4-5be6-433d-86cf-76db574ccd65",
+      "name": "Filter Ready Posts1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Final Corrected Script for Nexus News Network\n// This script correctly extracts nested data from the \"News AI Content creator1\" node.\n\nconst inputData = $input.first().json;\n\n// --- Data Extraction ---\n// The AI node places the content inside: input.output.Instagram\n// We will safely access this nested object.\nlet aiOutput = {};\nif (inputData.output && inputData.output.Instagram) {\n  aiOutput = inputData.output.Instagram;\n} else {\n  // Fallback for safety, though the primary path should work.\n  console.log(\"Warning: Could not find data at 'input.output.Instagram'. Check AI node output structure.\");\n  aiOutput = {};\n}\n\n// Extract all required fields from the AI's output\nconst imagePrompt = aiOutput.image_suggestion || 'Error: Image prompt not found.';\nconst content = aiOutput.post || 'Error: Post content not found.';\nconst hashtags = aiOutput.hashtags || [];\nconst cta = aiOutput.call_to_action || '';\n\n// --- Unique ID Generation ---\nconst timestamp = new Date().toISOString().replace(/[:.]/g, '-');\nconst random = Math.random().toString(36).substring(2, 8);\nconst postId = `news_${timestamp}_${random}`;\n\n// --- Final Output Preparation ---\n// This ensures a single, clean JSON object is passed to the next node.\nconst result = {\n  post_id: postId,\n  timestamp: new Date().toISOString(),\n  content: $input.first().json['caption IG'],\n  image_prompt: $('News AI Content creator1').first().json.output.Instagram.image_suggestion,\n  status: 'WAITING_FOR_IMAGE',\n  cloudinary_url: '',\n  original_data_: JSON.stringify(inputData), // Keep original data for resume\n  caption_IG: $('News AI Content creator1').first().json.output.Instagram.post,\n  hashtag_IG: $('News AI Content creator1').first().json.output.Instagram.hashtags,\n  CTA_IG: cta\n};\n\n// Return the final, structured data\nreturn {\n  json: result\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -15300,
+        9660
+      ],
+      "id": "f8b1a4e2-1cd9-42bf-b4b8-8e86be58d053",
+      "name": "Enhanced Manual Image (Auto Pause)1"
+    },
+    {
+      "parameters": {
+        "sendTo": "kyle@felixandpaul.com",
+        "subject": "news network Prompt",
+        "message": "=<h2>🎨 Image Needed for Nexus News Network</h2>\n\n<p><strong>Post Content:</strong></p>\n<p>{{ $json.content }}</p>\n\n<p><strong>Image Prompt for Higgsfield:</strong></p>\n<p>{{ $json.image_prompt }}</p>\n\n<p><strong>Instructions:</strong></p>\n<ol>\n<li>Copy the image prompt above</li>\n<li>Generate image in Higgsfield</li>\n<li>Upload to Cloudinary and get URL</li>\n<li>Update Google Sheets with the URL</li>\n<li>Change status to \"IMAGE_READY\"</li>\n</ol>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -14900,
+        9660
+      ],
+      "id": "7b939d33-2660-40ba-b0c4-37fdbfddc52d",
+      "name": "Send Image Request Email1",
+      "webhookId": "21f2948e-1d7b-4ec4-b710-d90ed46478df",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YTGy2x1YwHOhhtgQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        -14560,
+        9660
+      ],
+      "id": "d94da229-da92-4726-a8b8-ed7f1f8a5434",
+      "name": "Resume Checker (Every 15 min)1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM",
+          "mode": "list",
+          "cachedResultName": "News Image Queue",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 87075689,
+          "mode": "list",
+          "cachedResultName": "Nexus News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit#gid=87075689"
+        },
+        "combineFilters": "AND",
+        "options": {
+          "returnAllMatches": "returnAllMatches"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -14360,
+        9660
+      ],
+      "id": "2861b7a0-fff9-4f24-b8f2-4841b56fd2f3",
+      "name": "Check for Ready Images1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# NEXUS NEWS NETWORK",
+        "height": 940,
+        "width": 600,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -18980,
+        9240
+      ],
+      "typeVersion": 1,
+      "id": "b619a40c-9c59-4717-b573-568f4f0da800",
+      "name": "Triggers Info2"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM",
+          "mode": "list",
+          "cachedResultName": "News Image Queue",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 87075689,
+          "mode": "list",
+          "cachedResultName": "Nexus News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pq_JSEDr62802zubzGB_oS75A3OpoNM4G-dUD9mHfyM/edit#gid=87075689"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "PUBLISHED",
+            "row_number": "={{ $('Check for Ready Images1').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brand",
+              "displayName": "brand",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "content",
+              "displayName": "content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_prompt",
+              "displayName": "image_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cloudinary_url",
+              "displayName": "cloudinary_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "original_data",
+              "displayName": "original_data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "caption IG",
+              "displayName": "caption IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hashtag IG",
+              "displayName": "hashtag IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CTA IG",
+              "displayName": "CTA IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "original_data_",
+              "displayName": "original_data_",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "caption_IG",
+              "displayName": "caption_IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hashtag_IG",
+              "displayName": "hashtag_IG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -13580,
+        9660
+      ],
+      "id": "8199d006-25c1-43ad-ba57-4f9046bd642d",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "Social - History",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 189318462,
+          "mode": "list",
+          "cachedResultName": "Nexus News",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=189318462"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "output",
+              "displayName": "output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -15960,
+        9480
+      ],
+      "id": "362c1bad-6833-423b-8345-9386db2f39c1",
+      "name": "Add to Social - History",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ",
+          "mode": "list",
+          "cachedResultName": "Scientist_data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IlJJvzS9heWzoP_wwXR1xdVrqckTMkgytkbYT6iMCIQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "output": "={{ $json.output.Instagram.image_suggestion }}"
+          },
+          "matchingColumns": [
+            "output"
+          ],
+          "schema": [
+            {
+              "id": "output",
+              "displayName": "output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -15880,
+        8520
+      ],
+      "id": "eb672276-d1d1-4cf3-81c1-04d546e1f036",
+      "name": "Add to Social - History1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VNEvi9PqylOHV2nx",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Enhanced Manual Image (Auto Pause)": {
+      "main": [
+        [
+          {
+            "node": "Save to Image Queue Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Image Queue Sheet": {
+      "main": [
+        [
+          {
+            "node": "Send Image Request Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume Checker (Every 15 min)": {
+      "main": [
+        [
+          {
+            "node": "Check for Ready Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Scientist Get Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Scientist AI Content creator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Get_Brand_Brief": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scientist AI Content creator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist AI Content creator": {
+      "main": [
+        [
+          {
+            "node": "Scientist Edit Fields9",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add to Social - History1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Get Brief": {
+      "main": [
+        [
+          {
+            "node": "Scientist Idea creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Scientist AI Content creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Scientist Idea creator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Idea creator": {
+      "main": [
+        [
+          {
+            "node": "Scientist AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist OpenAI Chat Model14": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Scientist Idea creator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Upload media to Instagram": {
+      "main": [
+        [
+          {
+            "node": "Scientist Publish Post on IG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Publish Post on IG": {
+      "main": [
+        [
+          {
+            "node": "Scientist Merge5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Merge": {
+      "main": [
+        [
+          {
+            "node": "Scientist Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Edit Fields9": {
+      "main": [
+        [
+          {
+            "node": "Enhanced Manual Image (Auto Pause)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Scientist Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist OpenAI Chat Model15": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Scientist AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Get_Brand_Brief9": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scientist AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Check Examples": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scientist AI Content creator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Scientist AI Content creator",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Social Media Content": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Scientist AI Content creator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Merge5": {
+      "main": [
+        [
+          {
+            "node": "Scientist Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Scientist Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scientist AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Ready Posts": {
+      "main": [
+        [
+          {
+            "node": "Scientist Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for Ready Images": {
+      "main": [
+        [
+          {
+            "node": "Filter Ready Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shared Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Scientist Get Brief1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Scientist Idea creator1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Merge3": {
+      "main": [
+        [
+          {
+            "node": "Scientist Send message and wait for response1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Scientist Merge3",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Scientist OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Scientist AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Get_Brand_Brief1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scientist AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Check Examples1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scientist AI Content creator1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Social Media Content1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Scientist AI Content creator1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist IG Image generator": {
+      "main": [
+        [
+          {
+            "node": "Scientist Post image Cloudianry IG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Post image Cloudianry IG": {
+      "main": [
+        [
+          {
+            "node": "Scientist Merge3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Scientist Get Brief1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Scientist AI Content creator1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Get_Brand_Brief2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scientist AI Content creator1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist AI Content creator1": {
+      "main": [
+        [
+          {
+            "node": "Scientist Edit Fields4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Scientist IG Image generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Scientist Add Examples1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Get Brief1": {
+      "main": [
+        [
+          {
+            "node": "Scientist Idea creator1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Scientist AI Content creator1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Scientist Idea creator1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Idea creator1": {
+      "main": [
+        [
+          {
+            "node": "Scientist AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Scientist Add to History1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "Scientist AI Content creator1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Add to History1": {
+      "main": [
+        [
+          {
+            "node": "Scientist Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scientist Get row(s) in sheet in Google Sheets1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scientist AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News Get Brief": {
+      "main": [
+        [
+          {
+            "node": "News Idea creator1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News Idea creator1": {
+      "main": [
+        [
+          {
+            "node": "News AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "News Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News Get row(s) in sheet in Google Sheets1": {
+      "ai_tool": [
+        [
+          {
+            "node": "News AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News Social Media Content1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "News AI Content creator1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "News AI Content creator1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News Check Examples1": {
+      "ai_tool": [
+        [
+          {
+            "node": "News AI Content creator1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "News AI Content creator1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News AI Content creator1": {
+      "main": [
+        [
+          {
+            "node": "Add to Social - History",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "news network Edit Fields10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News Get_Brand_Brief1": {
+      "ai_tool": [
+        [
+          {
+            "node": "News AI Content creator1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "News AI Content creator1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "news network Schedule Trigger2": {
+      "main": [
+        [
+          {
+            "node": "News Get Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "news network OpenAI Chat Model16": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "News Idea creator1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "news network Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "News Idea creator1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "news network OpenAI Chat Model17": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "News AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "news network Get_Brand_Brief10": {
+      "ai_tool": [
+        [
+          {
+            "node": "News AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "news network Edit Fields10": {
+      "main": [
+        [
+          {
+            "node": "Enhanced Manual Image (Auto Pause)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to News Image Queue Sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send Image Request Email1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "news network Send message and wait for response2": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Ready Posts1": {
+      "main": [
+        [
+          {
+            "node": "news network Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enhanced Manual Image (Auto Pause)1": {
+      "main": [
+        [
+          {
+            "node": "Save to News Image Queue Sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume Checker (Every 15 min)1": {
+      "main": [
+        [
+          {
+            "node": "Check for Ready Images1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for Ready Images1": {
+      "main": [
+        [
+          {
+            "node": "Filter Ready Posts1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6b740094-c170-4c0e-bd04-647335be5708",
+  "meta": {
+    "instanceId": "28d6c02cfb3197de38ba17d7e97377e430cc02c66d3b989710d7e3eca5fb9fe0"
+  },
+  "id": "zKhtf4HqhZOCkXLg",
+  "tags": []
+}
